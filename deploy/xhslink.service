@@ -1,0 +1,33 @@
+[Unit]
+Description=xhslink web app and Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=xhslink
+Group=xhslink
+WorkingDirectory=/opt/xhslink
+EnvironmentFile=/etc/xhslink.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/xhslink/.venv/bin/uvicorn xhslink.main:app --host 127.0.0.1 --port 60082
+Restart=always
+RestartSec=10
+StateDirectory=xhslink
+StateDirectoryMode=0700
+MemoryMax=400M
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

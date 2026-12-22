@@ -1,0 +1,16 @@
+.venv
+.git
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.env
+.vscode/
+.idea/
+.serena/
+Dockerfile
+.dockerignore
+README.md
+LICENSE
+.gitignore
+data/
+compose.yaml
