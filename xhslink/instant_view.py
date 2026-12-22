@@ -82,6 +82,7 @@ def note_to_instant_view(note: Note, page_url: str) -> str:
     else:
         media = "\n".join(figure(image, image.live_video, "实况视频") for image in note.images)
 
+    # Telegram leaves a larger gap between the byline and a paragraph than before a footer
     return f"""<!DOCTYPE html>
 <html lang="zh">
 <head>
@@ -94,7 +95,7 @@ def note_to_instant_view(note: Note, page_url: str) -> str:
 <article>
 <h1>{escape(title)}</h1>
 <section>
-<p><a href="{escape(note.url)}">查看原文</a></p>
+<footer><a href="{escape(note.url)}">查看原文</a></footer>
 {paragraphs(note.description)}
 {media}
 <p>{escape(stats)}</p>
