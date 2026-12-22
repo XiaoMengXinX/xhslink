@@ -9,14 +9,13 @@ import httpx
 from fastapi import BackgroundTasks, FastAPI, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
-from . import rednote
+from . import GITHUB_LINK, rednote
 from .bot import Bot
 from .embed import note_to_html
 from .instant_view import note_to_instant_view
 from .notes import Notes
 from .rednote import Note
 
-GITHUB_LINK = "https://github.com/XiaoMengXinX/xhslink"
 WEBHOOK_PATH = "/telegram"
 # A page address has the time its note was fetched at, so what it shows never changes
 PAGE_CACHE_CONTROL = "public, max-age=31536000, immutable"

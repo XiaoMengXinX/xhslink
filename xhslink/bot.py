@@ -6,7 +6,7 @@ import time
 import httpx
 from cachetools import TTLCache
 
-from . import rednote
+from . import GITHUB_LINK, rednote
 from .instant_view import title_of
 from .notes import Notes
 from .rednote import Note, NoteLink, NoteNotFoundError, ShortLink
@@ -18,7 +18,8 @@ REQUESTS_PER_MINUTE = 60
 MAX_CONCURRENT_FETCHES = 4
 
 INLINE_PLACEHOLDER = "粘贴小红书分享链接"
-SHORT_DESCRIPTION = "把小红书分享链接变成不含分享者信息的链接，并用 Instant View 显示完整内容。"
+SHORT_DESCRIPTION = f"""把小红书分享链接变成不含分享者信息的链接，并用 Instant View 显示完整内容。
+{GITHUB_LINK}"""
 USAGE = """把小红书的分享链接发给我，我会回复一条不含分享者信息的链接，在 Telegram 里点 Instant View 就能看完整内容。
 
 在任意聊天中输入 @{username} 加链接，可以直接发出转换后的链接。"""
