@@ -12,8 +12,6 @@ MOBILE_USER_AGENT = (
 )
 # rednote's risk control randomly sends about half of the valid requests to /404/sec_...
 FETCH_ATTEMPTS = 6
-# xhslink.com usually takes seconds to answer, and now and then doesn't answer at all
-RESOLVE_ATTEMPTS = 3
 BLOCKED_PATH = "/404/sec_"
 STATE_PATTERN = re.compile(r"window\.__INITIAL_STATE__=(.*?)</script>", re.DOTALL)
 # The state is a JS object literal, not JSON: missing values are written as a bare `undefined`
@@ -21,8 +19,9 @@ UNDEFINED_PATTERN = re.compile(r"(?<=[:\[,])undefined(?=[,}\]])")
 NOTE_LINK_PATTERN = re.compile(
     r"\b(?:xiaohongshu|rednote)\.com/(?:explore|discovery/item)/([0-9a-f]{24})/?(\?[!-~]*)?"
 )
-# Both domains resolve the same codes
-SHORT_LINK_PATTERN = re.compile(r"\bxhslink\.(?:com|cn)(/[a-z]/[A-Za-z0-9]+)")
+SHORT_LINK_PATTERN = re.compile(r"\b(?:xhslink\.(?:com|cn)|r\.rednote\.com)(/[a-z]/[A-Za-z0-9]+)")
+# Resolves the codes of all these domains. xhslink.com does too, but takes seconds or times out.
+SHORT_LINK_URL = "https://r.rednote.com{path}"
 # Topics are stored as "#name[话题]#" in the description
 TOPIC_PATTERN = re.compile(r"#([^#\[\]]+)\[话题\]#")
 # Authors separate paragraphs with lines holding only a tab
@@ -116,13 +115,7 @@ def find_link(text: str) -> NoteLink | ShortLink | None:
 
 async def resolve_short_link(client: httpx.AsyncClient, link: ShortLink) -> NoteLink | None:
     """The note behind a short link, None when it leads anywhere else"""
-    for attempt in range(1, RESOLVE_ATTEMPTS + 1):
-        try:
-            response = await client.get(f"https://xhslink.com{link.path}", follow_redirects=False)
-            break
-        except httpx.TimeoutException:
-            if attempt == RESOLVE_ATTEMPTS:
-                raise
+    response = await client.get(SHORT_LINK_URL.format(path=link.path), follow_redirects=False)
     target = find_link(response.headers.get("Location", ""))
     return target if isinstance(target, NoteLink) else None
 

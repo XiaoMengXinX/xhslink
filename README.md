@@ -8,7 +8,7 @@
 
 | 发给bot的内容 | 结果 |
 |---|---|
-| `xhslink.com`或`xhslink.cn`短链接，可以带整段分享文案 | 返回新链接 |
+| `xhslink.com`、`xhslink.cn`或`r.rednote.com`短链接，可以带整段分享文案 | 返回新链接 |
 | 带`xsec_token`的`xiaohongshu.com`或`rednote.com`笔记链接 | 返回新链接 |
 | 不带`xsec_token`的笔记链接 | 笔记以前保存过就返回新链接，否则提示重新复制分享链接 |
 
